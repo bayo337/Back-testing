@@ -1,6 +1,8 @@
-# Backtesting Project
+# Back-testing
 
-A comprehensive backtesting framework for trading strategies including gap and fade, volatility-based strategies, and machine learning models.
+A Python research toolkit for replaying U.S. equity strategies against historical minute and daily bars. It focuses on gap-and-fade, volatility, and backside setups, with separate scripts for stock selection, account-level simulations, and reviewing trade logs. It does not place live orders.
+
+The workflow is **download or reuse historical bars → select a universe → run a strategy → inspect trade logs and equity charts**. Start with [backtester.py](backtester.py) for the basic gap-and-fade simulation, or [GAP_FADE](GAP_FADE/) for volatility and reversal experiments. The [machine-learning folder](ml_model/) holds separate research experiments.
 
 ## 🚀 Features
 
@@ -14,7 +16,7 @@ A comprehensive backtesting framework for trading strategies including gap and f
 ## 📋 Requirements
 
 - Python 3.8 or higher
-- Polygon API key (for data download)
+- Polygon/Massive flat-file access (for downloads; not needed to use an existing cache)
 - 8GB+ RAM recommended for large datasets
 
 ## 🛠️ Installation
@@ -23,8 +25,8 @@ A comprehensive backtesting framework for trading strategies including gap and f
 
 1. **Clone or download the project**
    ```bash
-   git clone <your-repo-url>
-   cd backtesting
+   git clone https://github.com/bayo337/Back-testing.git
+   cd Back-testing
    ```
 
 2. **Run the installation script**
@@ -34,7 +36,7 @@ A comprehensive backtesting framework for trading strategies including gap and f
 
 3. **Set up your API key**
    - Create a `polygon.env` file in the project root
-   - Add your Polygon API key: `POLYGON_API_KEY=your_api_key_here`
+   - Set `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` to your Polygon/Massive flat-file credentials. Keep this file out of Git.
 
 ### Manual Installation
 
@@ -70,6 +72,8 @@ backtesting/
 python download_data.py
 ```
 
+**Session caution:** Some legacy simulations infer the open and prior close from the first and last available bars. If your files include extended-hours or overnight bars, verify those assumptions before interpreting gap results.
+
 ### 2. Run Basic Gap and Fade Backtest
 
 ```bash
@@ -102,8 +106,8 @@ python generate_analysis_charts.py
 - Daily trade simulation
 
 ### `download_data.py`
-- Downloads historical minute and daily data
-- Uses Polygon API for data fetching
+- Downloads historical minute aggregates; use [`download_daily_data.py`](download_daily_data.py) for daily aggregates
+- Uses the Polygon/Massive S3-compatible flat-file service
 - Handles rate limiting and error recovery
 
 ### `stock_filter.py`
@@ -140,10 +144,6 @@ The backtesting generates several output files:
 4. Add tests if applicable
 5. Submit a pull request
 
-## 📝 License
-
-This project is for educational and research purposes. Please ensure compliance with your local regulations when using for actual trading.
-
 ## ⚠️ Disclaimer
 
 This software is for educational purposes only. Past performance does not guarantee future results. Always do your own research and consider consulting with a financial advisor before making investment decisions.
@@ -171,4 +171,4 @@ For issues and questions:
 
 ---
 
-**Happy Backtesting! 📈** 
+**Happy Backtesting! 📈**
